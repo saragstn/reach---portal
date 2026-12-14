@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transkrip Nilai Mahasiswa - Portal Administratif Mahasiswa</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+  <div class="top-date-bar text-end">
+    <i class="far fa-calendar-alt me-1"></i> <span id="currentDate"></span>
+  </div>
+
+  <div class="header-bar p-3 shadow-sm">
+    <div class="container-fluid d-flex flex-id flex-md-row justify-content-between align-items-md-center gap-3">
+      <div class="header-info lh-sm">
+        <div class="fs-6"><strong>:: NIM - NAMA</strong> (FAKULTAS TEKNOLOGI INFORMASI - TEKNIK INFORMATIKA)</div>
+        <div class="small opacity-75"><strong>:: SEMESTER 3</strong> TA 2025 - 2026</div>
+        <div class="badge bg-warning text-dark mt-1">Beban SKS Maksimal: 24 SKS</div>
+      </div>
+      <div>
+        <a href="#" class="btn btn-danger btn-sm px-3" onclick="logout(); return false;">
+          <i class="fas fa-sign-out-alt me-1"></i> Logout
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container-fluid">
+    <div class="row">
+
+      <!-- Sidebar Menu -->
+      <aside class="col-md-3 col-lg-2 p-3 sidebar collapse d-md-block" id="sidebarMenu">
+        <div class="mb-4">
+          <small class="text-muted text-uppercase fw-bold px-2">Main</small>
+          <ul class="nav flex-column sidebar-menu mt-2">
+            <li class="nav-item"><a href="index.html" class="nav-link"><i class="fas fa-home me-2"></i> HOME</a></li>
+            <li class="nav-item"><a href="panduan.html" class="nav-link"><i class="fas fa-book me-2"></i> PANDUAN</a></li>
+          </ul>
+        </div>
+
+        <div class="mb-4">
+          <small class="text-muted text-uppercase fw-bold px-2">Akademik</small>
+          <ul class="nav flex-column sidebar-menu mt-2">
+            <li class="nav-item"><a href="krs.html" class="nav-link"><i class="fas fa-clipboard-list me-2"></i> REGISTRASI</a></li>
+            <li class="nav-item"><a href="jadwal.html" class="nav-link"><i class="fas fa-calendar-alt me-2"></i> JADWAL KULIAH</a></li>
+            <li class="nav-item"><a href="khs.html" class="nav-link"><i class="fas fa-graduation-cap me-2"></i> HASIL STUDI</a></li>
+            <li class="nav-item"><a href="transkrip.html" class="nav-link active"><i class="fas fa-file-alt me-2"></i> TRANSKRIP NILAI</a></li>
+            <li class="nav-item"><a href="input-point.html" class="nav-link"><i class="fas fa-star me-2"></i> POIN KEAKTIFAN</a></li>
+          </ul>
+        </div>
+
+        <div class="mb-4">
+          <small class="text-muted text-uppercase fw-bold px-2">Pengaturan</small>
+          <ul class="nav flex-column sidebar-menu mt-2">
+            <li class="nav-item"><a href="profil.html" class="nav-link"><i class="fas fa-user me-2"></i> DATA PRIBADI</a></li>
+            <li class="nav-item"><a href="password.html" class="nav-link"><i class="fas fa-key me-2"></i> GANTI PASSWORD</a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Main Content Area -->
+      <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+
+        <div class="d-flex align-items-center justify-content-between mb-4 border-bottom pb-2">
+          <div class="d-flex align-items-center gap-2">
+            <i class="fas fa-file-alt text-success fs-4"></i>
+            <h1 class="h3 mb-0 fw-bold">TRANSKRIP NILAI MAHASISWA</h1>
+          </div>
+          <button class="btn btn-outline-secondary btn-sm" onclick="window.print()">
+            <i class="fas fa-print me-1"></i> Cetak Transkrip
+          </button>
+        </div>
+
+        <!-- Widgets Atas -->
+        <div class="row g-3 mb-4">
+          <div class="col-md-6">
+            <div class="card border-0 shadow-sm text-center p-3">
+              <span class="text-muted small text-uppercase fw-bold">IPK KUMULATIF (SIMULASI)</span>
+              <!-- ID DISESUAIKAN AGAR BISA DIBACA JAVASCRIPT -->
+              <h2 class="fw-bold text-primary my-2" id="transkripIpk">0.00</h2>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="card border-0 shadow-sm text-center p-3">
+              <span class="text-muted small text-uppercase fw-bold">TOTAL SKS DIAMBIL</span>
+              <!-- ID DISESUAIKAN AGAR BISA DIBACA JAVASCRIPT -->
+              <h2 class="fw-bold text-success my-2" id="transkripSks">0</h2>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabel Utama -->
+        <div class="card border-0 shadow-sm mb-4">
+          <div class="card-body p-0">
+            <div class="px-4 py-3 border-bottom bg-light">
+              <h6 class="fw-bold mb-0"><i class="fas fa-folder-open me-2 text-warning"></i>Daftar Seluruh Mata Kuliah</h6>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th class="text-center" style="width: 60px;">No</th>
+                    <th>Kode MK</th>
+                    <th>Nama Mata Kuliah</th>
+                    <th class="text-center">SKS</th>
+                    <th class="text-center">Nilai Huruf</th>
+                    <th class="text-center">Bobot</th>
+                    <th class="text-center">Nilai x Bobot</th>
+                  </tr>
+                </thead>
+                <!-- TARGET TEMPAT MENAMPILKAN DATA -->
+                <tbody id="transkripBody">
+                  <tr>
+                    <td colspan="7" class="text-center py-4 text-muted">Memuat data riwayat akademik...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <footer class="text-center text-muted small mt-5 border-top pt-3">
+          <p>&copy; 2026 Portal Administratif Mahasiswa. <br class="d-md-none"> Bagian Administrasi Akademik tidak bertanggung jawab apabila data yang Anda berikan salah.</p>
+        </footer>
+      </main>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/app.js"></script>
+  
+  <script>
+    // Jalankan pengecekan session aplikasi
+    const user = checkSession();
+
+    if (user) {
+      // 1. Tampilkan info tanggal berjalan
+      const now = new Date();
+      const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+      const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+      document.getElementById('currentDate').textContent =
+        days[now.getDay()] + ', ' + now.getDate() + ' ' + months[now.getMonth()] + ' ' + now.getFullYear();
+
+      // 2. Tampilkan Info Akun Mahasiswa di Header
+      const headerInfo = document.querySelector('.header-info');
+      headerInfo.innerHTML = `
+        <div class="fs-6"><strong>:: ${user.nim} - ${user.name.toUpperCase()}</strong> (FAKULTAS TEKNOLOGI INFORMASI - TEKNIK INFORMATIKA)</div>
+        <div class="small opacity-75"><strong>:: SEMESTER 3</strong> TA 2025 - 2026</div>
+        <div class="badge bg-warning text-dark mt-1">Beban SKS Maksimal: 24 SKS</div>
+      `;
+
+      // 3. Render tabel transkrip data demo & KRS aktif
+      renderTranskrip();
+    }
+
+    function renderTranskrip() {
+      const transkripBody = document.getElementById('transkripBody');
+      
+    // =========================================================================
+      // AMBIL DATA DARI APP.JS (TRANSKRIP_DEMO) - BIAR SINKRON DENGAN HOME
+      // =========================================================================
+      const databaseTranskrip = JSON.parse(localStorage.getItem('TRANSKRIP_DEMO')) || [];
+      
+      // Simulasi memberikan nilai huruf dan bobot untuk Semester 1 & 2 
+      // Karena data mentah di initMockData() app.js belum punya properti 'grade' dan 'weight'
+      const allCourses = databaseTranskrip.map(course => {
+        // Tentukan nilai simulasi secara otomatis berdasarkan kode MK agar serasi (IPK 3.50)
+        let grade = 'A';
+        let weight = 4.0;
+        
+        if (course.code === 'MK102' || course.code === 'MK104' || course.code === 'MK202' || course.code === 'MK204') {
+          grade = 'B';
+          weight = 3.0;
+        }
+
+        return {
+          code: course.code,
+          name: course.name,
+          sks: parseInt(course.sks) || 0,
+          semester: course.semester,
+          grade: grade,
+          weight: weight
+        };
+      });
+
+      // =========================================================================
+
+      // Reset tampilan isi tabel HTML
+      transkripBody.innerHTML = '';
+      let totalSKS = 0;
+      let totalWeightedScore = 0;
+
+      // Render data ke dalam tabel
+      allCourses.forEach((course, index) => {
+        const weightedValue = course.sks * course.weight;
+        totalSKS += course.sks;
+        totalWeightedScore += weightedValue;
+
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td class="text-center text-muted">${index + 1}</td>
+          <td>
+            <span class="fw-mono">${course.code}</span>
+            <span class="badge bg-semTranskrip ms-1" style="font-size:0.7rem;">Sem ${course.semester}</span>
+          </td>
+          <td>${course.name}</td>
+          <td class="text-center">${course.sks}</td>
+          <td class="text-center fw-bold text-success">${course.grade}</td>
+          <td class="text-center">${course.weight.toFixed(2)}</td>
+          <td class="text-center">${weightedValue.toFixed(2)}</td>
+        `;
+        transkripBody.appendChild(row);
+      });
+
+      // Kalkulasi IPK Kumulatif Akhir Semester 1 & 2
+      const ipkAkhir = totalSKS > 0 ? (totalWeightedScore / totalSKS).toFixed(2) : "0.00";
+
+      // Sinkronkan widget ringkasan atas dengan data hasil hitung
+      if(document.getElementById('transkripIpk')) document.getElementById('transkripIpk').textContent = ipkAkhir;
+      if(document.getElementById('transkripSks')) document.getElementById('transkripSks').textContent = totalSKS;
+
+      // Tambahkan baris total rekapitulasi di bagian terbawah tabel
+      const summaryRow = document.createElement('tr');
+      summaryRow.className = 'table-light fw-bold border-top';
+      summaryRow.innerHTML = `
+        <td colspan="3" class="text-end">TOTAL KESELURUHAN SKS & BOBOT:</td>
+        <td class="text-center">${totalSKS}</td>
+        <td colspan="2"></td>
+        <td class="text-center">${totalWeightedScore.toFixed(2)}</td>
+      `;
+      transkripBody.appendChild(summaryRow);
+    }
+  </script>
+</body>
+
+</html>

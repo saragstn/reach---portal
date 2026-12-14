@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Input Poin Keaktifan - Portal Administratif Mahasiswa</title>
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <div class="top-date-bar text-end p-2 bg-light border-bottom">
+    <i class="far fa-calendar-alt me-1"></i> <span id="currentDate"></span>
+  </div>
+
+  <div class="header-bar p-3 shadow-sm bg-white">
+    <div class="container-fluid d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+      <div class="header-info lh-sm">
+        <div class="fs-6"><strong>:: NIM - NAMA</strong> (FAKULTAS TEKNOLOGI INFORMASI - TEKNIK INFORMATIKA)</div>
+        <div class="small opacity-75"><strong>:: SEMESTER 3</strong> TA 2025 - 2026</div>
+        <div class="badge bg-warning text-dark mt-1">Beban SKS Maksimal: 24 SKS</div>
+      </div>
+      <div>
+        <a href="#" class="btn btn-danger btn-sm px-3" onclick="logout(); return false;">
+          <i class="fas fa-sign-out-alt me-1"></i> Logout
+        </a>
+      </div>
+    </div>
+  </div>
+  
+  <div class="container-fluid">
+    <div class="row">
+      
+      <aside class="col-md-3 col-lg-2 p-3 sidebar collapse d-md-block" id="sidebarMenu">
+        <div class="mb-4">
+          <small class="text-muted text-uppercase fw-bold px-2">Main</small>
+          <ul class="nav flex-column sidebar-menu mt-2">
+            <li class="nav-item"><a href="index.html" class="nav-link"><i class="fas fa-home me-2"></i> HOME</a></li>
+            <li class="nav-item"><a href="panduan.html" class="nav-link"><i class="fas fa-book me-2"></i> PANDUAN</a></li>
+          </ul>
+        </div>
+        
+        <div class="mb-4">
+          <small class="text-muted text-uppercase fw-bold px-2">Akademik</small>
+          <ul class="nav flex-column sidebar-menu mt-2">
+            <li class="nav-item"><a href="krs.html" class="nav-link"><i class="fas fa-clipboard-list me-2"></i> REGISTRASI</a></li>
+            <li class="nav-item"><a href="jadwal.html" class="nav-link"><i class="fas fa-calendar-alt me-2"></i> JADWAL KULIAH</a></li>
+            <li class="nav-item"><a href="khs.html" class="nav-link"><i class="fas fa-graduation-cap me-2"></i> HASIL STUDI</a></li>
+            <li class="nav-item"><a href="transkrip.html" class="nav-link"><i class="fas fa-file-alt me-2"></i> TRANSKRIP NILAI</a></li>
+            <li class="nav-item"><a href="input-point.html" class="nav-link active"><i class="fas fa-star me-2"></i> POIN KEAKTIFAN</a></li>
+          </ul>
+        </div>
+        
+        <div class="mb-4">
+          <small class="text-muted text-uppercase fw-bold px-2">Pengaturan</small>
+          <ul class="nav flex-column sidebar-menu mt-2">
+            <li class="nav-item"><a href="profil.html" class="nav-link"><i class="fas fa-user me-2"></i> DATA PRIBADI</a></li>
+            <li class="nav-item"><a href="password.html" class="nav-link"><i class="fas fa-key me-2"></i> GANTI PASSWORD</a></li>
+          </ul>
+        </div>
+        
+        <div class="user-online-badge text-center small text-muted">
+          <i class="fas fa-users me-1 ms-3"></i> <strong>127</strong> user online
+        </div>
+      </aside>
+
+      <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+        
+        <div class="d-flex align-items-center justify-content-between mb-4 border-bottom pb-2">
+          <div class="d-flex align-items-center gap-2">
+            <i class="fas fa-star text-success fs-4"></i>
+            <h1 class="h3 mb-0 fw-bold">INPUT POIN KEAKTIFAN</h1>
+          </div>
+          <a href="index.html" class="btn btn-outline-secondary btn-sm">
+            <i class="fas fa-arrow-left me-1"></i> Kembali ke Home
+          </a>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-7">
+            <div class="card border-0 shadow-sm">
+              <div class="card-header bg-white border-0 pt-4 px-4">
+                <h5 class="fw-bold mb-0 text-dark">Form Klaim Kegiatan / Sertifikat</h5>
+                <small class="text-muted">Isi data di bawah ini dengan benar untuk pelaporan SKPI.</small>
+              </div>
+              <div class="card-body p-4">
+                <form id="formKeaktifan">
+                  
+                  <div class="mb-3">
+                    <label for="namaKegiatan" class="form-label small fw-bold">Nama Kegiatan / Prestasi</label>
+                    <input type="text" id="namaKegiatan" class="form-control" placeholder="Contoh: Juara 1 Hackathon Nasional 2026" required>
+                  </div>
+
+                  <div class="row mb-3">
+                    <div class="col-md-6">
+                      <label for="kategoriKegiatan" class="form-label small fw-bold">Kategori</label>
+                      <select id="kategoriKegiatan" class="form-select" required>
+                        <option value="">-- Pilih Kategori --</option>
+                        <option value="Penalaran & Kompetisi">Penalaran & Kompetisi</option>
+                        <option value="Organisasi & Kepemimpinan">Organisasi & Kepemimpinan</option>
+                        <option value="Minat & Bakat">Minat & Bakat</option>
+                        <option value="Pengabdian Masyarakat">Pengabdian Masyarakat</option>
+                      </select>
+                    </div>
+                    <div class="col-md-6">
+                      <label for="tingkatKegiatan" class="form-label small fw-bold">Tingkat / Skala</label>
+                      <select id="tingkatKegiatan" class="form-select" required>
+                        <option value="">-- Pilih Tingkat --</option>
+                        <option value="Internal Kampus">Internal Kampus</option>
+                        <option value="Regional / Provinsi">Regional / Provinsi</option>
+                        <option value="Nasional">Nasional</option>
+                        <option value="Internasional">Internasional</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="row mb-3">
+                    <div class="col-md-6">
+                      <label for="peranKegiatan" class="form-label small fw-bold">Peran / Jabatan</label>
+                      <select id="peranKegiatan" class="form-select" required>
+                        <option value="">-- Pilih Peran --</option>
+                        <option value="Ketua">Ketua / Juara 1</option>
+                        <option value="Wakil/Anggota">Wakil Ketua / Juara 2 & 3</option>
+                        <option value="Anggota/Panitia">Anggota / Panitia Inti</option>
+                        <option value="Peserta">Peserta</option>
+                      </select>
+                    </div>
+                    <div class="col-md-6">
+                      <label for="tglSertifikat" class="form-label small fw-bold">Tanggal Sertifikat/SK</label>
+                      <input type="date" id="tglSertifikat" class="form-control" required>
+                    </div>
+                  </div>
+
+                  <div class="mb-4">
+                    <label for="fileBukti" class="form-label small fw-bold">Upload Bukti Dokumen (PDF / JPG / PNG)</label>
+                    <input type="file" id="fileBukti" class="form-control" required>
+                    <div class="form-text text-danger small">Maksimal ukuran file: 2 MB. Dokumen wajib terlihat jelas.</div>
+                  </div>
+
+                  <button type="submit" class="btn btn-success w-100 py-2 fw-bold">
+                    <i class="fas fa-paper-plane me-1"></i> KIRIM AJUAN KEAKTIFAN
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="card border-0 shadow-sm bg-light text-dark h-100 p-4">
+              <h6 class="fw-bold text-uppercase text-muted mb-3 small"><i class="fas fa-info-circle me-1 text-success"></i> Ketentuan Poin Keaktifan</h6>
+              <ul class="small ps-3 text-secondary lh-lg mb-4">
+                <li>Setiap mahasiswa wajib mengumpulkan minimal <strong>200 Poin</strong> keaktifan sebagai prasyarat Kelulusan & SKPI.</li>
+                <li>Bukti fisik berupa SK Kepengurusan atau Sertifikat kelulusan event/lomba yang sah.</li>
+                <li>Proses verifikasi oleh Dosen Wali atau Tim Kemahasiswaan memakan waktu maksimal <strong>3x24 jam</strong> kerja.</li>
+              </ul>
+
+              <h6 class="fw-bold text-uppercase text-muted mb-2 small"><i class="fas fa-history me-1 text-primary"></i> Status Pengajuan Terakhir</h6>
+              <div class="table-responsive bg-white rounded shadow-sm border">
+                <table class="table table-sm m-0 small align-middle">
+                  <thead class="table-light text-secondary">
+                    <tr>
+                      <th class="p-2">Kegiatan</th>
+                      <th class="p-2 text-center">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tabelStatus">
+                    <tr>
+                      <td class="p-2 text-muted text-center" colspan="2">Belum ada data pengajuan.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="text-center text-muted small mt-5 border-top pt-3">
+          <p>&copy; 2026 Portal Administratif Mahasiswa. <br class="d-md-none"> Bagian Administrasi Akademik tidak bertanggung jawab apabila data yang Anda berikan salah.</p>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/keaktifan.js"></script>
+  
+  <script>
+    try {
+      const user = checkSession();
+      if (user) {
+        const now = new Date();
+        // PERBAIKAN: Menambahkan 'Senin' yang hilang
+        const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu']; 
+        const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+        
+        if(document.getElementById('currentDate')) {
+          document.getElementById('currentDate').textContent = 
+            days[now.getDay()] + ', ' + now.getDate() + ' ' + months[now.getMonth()] + ' ' + now.getFullYear();
+        }
+        
+        const headerInfo = document.querySelector('.header-info');
+        if(headerInfo) {
+          headerInfo.innerHTML = `
+            <div class="fs-6"><strong>:: ${user.nim} - ${user.name.toUpperCase()}</strong> (FAKULTAS TEKNOLOGI INFORMASI - TEKNIK INFORMATIKA)</div>
+            <div class="small opacity-75"><strong>:: SEMESTER 3</strong> TA 2025 - 2026</div>
+            <div class="badge bg-warning text-dark mt-1">Beban SKS Maksimal: 24 SKS</div>
+          `;
+        }
+      }
+    } catch (error) {
+      console.log("Session dilewati agar halaman tidak crash:", error);
+    }
+  </script>
+</body>
+</html>
